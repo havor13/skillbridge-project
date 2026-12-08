@@ -4,10 +4,12 @@ generator client {
 
 datasource db {
   provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DATABASE_URL_UNPOOLED")
+  url       = env("DATABASE_URL") // pooled connection, used by the app
+  directUrl = env("DATABASE_URL_UNPOOLED") // direct connection, used by Prisma migrations (Vercel + Neon name)
 }
 
+// kind: "service" | "training"
+// status: "new" | "quoted" | "in_progress" | "done" (checked in the API routes)
 model Request {
   id         Int      @id @default(autoincrement())
   kind       String
@@ -23,4 +25,16 @@ model Request {
 
   @@index([status, createdAt(sort: Desc)])
   @@map("requests")
+}
+
+model Course {
+  id          Int       @id @default(autoincrement())
+  title       String    @unique
+  description String    @default("")
+  startDate   DateTime? @map("start_date")
+  seats       Int       @default(20)
+  open        Boolean   @default(true)
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("courses")
 }

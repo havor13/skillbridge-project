@@ -36,7 +36,7 @@ export default function AdminBoard({ initial }) {
     <main className="wrap">
       <div className="bar">
         <h1 className="h2">Requests</h1>
-        <button className="btn line sm" onClick={signOut}>Sign out</button>
+        <div className="row"><a className="btn line sm" href="/admin/courses">Courses</a><button className="btn line sm" onClick={signOut}>Sign out</button></div>
       </div>
       <div className="tabs" role="tablist">
         {[["all", "All"], ...ST].map(([k, l]) => (

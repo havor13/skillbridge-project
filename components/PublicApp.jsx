@@ -32,7 +32,17 @@ const Icon = ({ d }) => <svg viewBox="0 0 24 24" aria-hidden="true" dangerouslyS
 const Card = ({ x, onClick }) => (
   <button type="button" className="item" onClick={onClick}>
     <span className="ic"><Icon d={IC[x.i]} /></span>
-    <span><h3>{x.n}</h3><p>{x.d}</p></span>
+    <span>
+      <h3>{x.n}</h3>
+      <p>{x.d}</p>
+      {(x.start || x.left !== undefined) && (
+        <p className="sub">
+          {x.start ? "Starts " + new Date(x.start).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : ""}
+          {x.start && x.left !== undefined ? " · " : ""}
+          {x.left !== undefined ? (x.left > 0 ? `${x.left} seats left` : "Full") : ""}
+        </p>
+      )}
+    </span>
   </button>
 );
 const Logo = () => (
@@ -125,7 +135,9 @@ function Form({ kind, items, pick }) {
   );
 }
 
-export default function PublicApp() {
+export default function PublicApp({ courses = [] }) {
+  const list = courses.length ? courses : COURSES;
+  const available = list.filter((x) => x.left !== 0);
   const [tab, setTab] = useState("home");
   const [svcPick, setSvcPick] = useState();
   const [coPick, setCoPick] = useState();
@@ -188,8 +200,12 @@ export default function PublicApp() {
         <section className={view("learn")}>
           <h2 className="first">Digital skills training</h2>
           <p className="lead">Practical, hands-on courses for young people. Pick a course and register your interest.</p>
-          <div className="list gap">{COURSES.map((x) => <Card key={x.n} x={x} onClick={() => setCoPick(x.n)} />)}</div>
-          <Form kind="training" items={COURSES} pick={coPick} />
+          <div className="list gap">{list.map((x) => <Card key={x.n} x={x} onClick={() => x.left !== 0 && setCoPick(x.n)} />)}</div>
+          {available.length ? (
+            <Form kind="training" items={available} pick={coPick} />
+          ) : (
+            <div className="out on"><h3>All courses are full right now</h3><p className="lead">Message us on WhatsApp and we’ll add you to the waiting list for the next class.</p><a className="btn wa" href={`https://wa.me/${WA}`} target="_blank" rel="noopener">Message us on WhatsApp</a></div>
+          )}
         </section>
       </main>
 
