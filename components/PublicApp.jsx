@@ -200,6 +200,7 @@ export default function PublicApp({ courses = [] }) {
         <section className={view("learn")}>
           <h2 className="first">Digital skills training</h2>
           <p className="lead">Practical, hands-on courses for young people. Pick a course and register your interest.</p>
+          <p className="lead">Already registered? <a href="/learn"><b>Open your lessons</b></a> with your course code.</p>
           <div className="list gap">{list.map((x) => <Card key={x.n} x={x} onClick={() => x.left !== 0 && setCoPick(x.n)} />)}</div>
           {available.length ? (
             <Form kind="training" items={available} pick={coPick} />

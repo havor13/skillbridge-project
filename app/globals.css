@@ -66,3 +66,12 @@ nav a.on{color:var(--green);background:var(--bg)}
 
 .item .sub{margin-top:4px;font-weight:600;color:var(--green);font-size:14px}
 .smallin{width:84px;min-height:40px;padding:6px 10px}
+
+/* lessons */
+.lesson{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--bg)}
+.lesson summary{cursor:pointer;font-weight:600}
+.sec{font-size:22px;margin:24px 0 6px}
+.prose p,.prose ul,.prose ol{margin:8px 0}.prose li{margin:4px 0}.prose h4{font:700 17px "Bricolage Grotesque",sans-serif;margin:14px 0 4px}
+.progress{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.progress span{display:block;height:100%;background:var(--green)}
+@media print{.noprint,nav{display:none!important}body{padding:0;background:#fff;color:#000}.out,.req{border-color:#999}}

@@ -91,7 +91,8 @@ export default function CoursesAdmin({ initial }) {
               <input className="smallin" type="number" min="1" max="500" defaultValue={c.seats}
                 onBlur={(e) => { const v = Number.parseInt(e.target.value, 10); if (v >= 1 && v <= 500 && v !== c.seats) patch(c.id, { seats: v }); }} />
             </label>
-            <button className="btn main sm" onClick={() => patch(c.id, { open: !c.open })}>{c.open ? "Close registration" : "Reopen registration"}</button>
+            <a className="btn main sm" href={`/admin/courses/${c.id}`}>Edit lessons</a>
+            <button className="btn line sm" onClick={() => patch(c.id, { open: !c.open })}>{c.open ? "Close registration" : "Reopen registration"}</button>
             <button className="btn line sm" onClick={() => remove(c.id)}>Delete</button>
           </div>
         </article>

@@ -25,6 +25,9 @@ Note: the Prisma CLI reads `.env`, not `.env.local`. Either save your values in 
 ## Courses
 After pulling these changes run `npx prisma db push` once so the `courses` table is created. Then open `/admin/courses` to add courses (title, description, start date, seats), reopen or close registration, and see how many people registered. The Learn tab shows seats left and stops taking sign-ups when a course is full. With no courses added, the app shows a built-in list.
 
+## Lessons for learners
+Open `/admin/courses`, choose **Edit lessons** on a course, and build its outline: modules (for example one per week), then lessons inside each. Every lesson has an objective, an explanation with steps, a practice task and a quick check. Set an **access code** on the course and give it to registered learners. They enter it at `/learn` to open the lessons, tick lessons off as they finish (progress is saved on their own device) and can print a lesson as a handout. After pulling these changes run `npx prisma db push` (or the SQL in the chat) so the new tables exist.
+
 ## Email alerts (optional)
 1. Turn on 2-Step Verification for your Gmail account, then create an App Password at myaccount.google.com/apppasswords.
 2. Set `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `NOTIFY_EMAIL` and `NEXT_PUBLIC_SITE_URL` in `.env` and on Vercel.

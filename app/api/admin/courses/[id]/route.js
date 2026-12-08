@@ -15,6 +15,14 @@ export async function PATCH(req, { params }) {
     if (!Number.isInteger(seats) || seats < 1 || seats > 500) return NextResponse.json({ error: "Bad seats" }, { status: 400 });
     data.seats = seats;
   }
+  if (b.accessCode !== undefined) {
+    const code = String(b.accessCode).trim().toUpperCase().slice(0, 40);
+    if (code) {
+      const clash = await prisma.course.findFirst({ where: { accessCode: code, NOT: { id: Number(id) } } });
+      if (clash) return NextResponse.json({ error: "That code is already used by another course." }, { status: 409 });
+    }
+    data.accessCode = code;
+  }
   if (!Object.keys(data).length) return NextResponse.json({ error: "Nothing to change" }, { status: 400 });
   const r = await prisma.course.updateMany({ where: { id: Number(id) }, data });
   if (r.count === 0) return NextResponse.json({ error: "Not found" }, { status: 404 });

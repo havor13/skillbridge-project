@@ -36,5 +36,35 @@ model Course {
   open        Boolean   @default(true)
   createdAt   DateTime  @default(now()) @map("created_at")
 
+  accessCode  String    @default("") @map("access_code")
+  modules     Module[]
+
   @@map("courses")
+}
+
+model Module {
+  id       Int      @id @default(autoincrement())
+  courseId Int      @map("course_id")
+  title    String
+  position Int      @default(0)
+  course   Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons  Lesson[]
+
+  @@index([courseId])
+  @@map("modules")
+}
+
+model Lesson {
+  id        Int    @id @default(autoincrement())
+  moduleId  Int    @map("module_id")
+  title     String
+  position  Int    @default(0)
+  objective String @default("")
+  content   String @default("")
+  practice  String @default("")
+  quiz      String @default("")
+  module    Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+
+  @@index([moduleId])
+  @@map("lessons")
 }
